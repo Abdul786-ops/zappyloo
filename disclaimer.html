@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en" data-site="zappyloo" data-page="disclaimer">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disclaimer - Zappyloo Interactive Social Entertainment</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Open+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+    <style>
+        :root {
+            --primary-color: #4E36F0;
+            --secondary-color: #7B68FF;
+            --accent-color: #FF6B4A;
+            --dark-bg: #121726;
+            --card-bg: #1C233F;
+            --text-light: #F5F8FF;
+            --text-muted: #9AA8CC;
+            --gradient: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            --gradient-accent: linear-gradient(135deg, var(--accent-color) 0%, #FF9D50 100%);
+            --header-height: 80px;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            min-height: 100vh;
+            padding-top: var(--header-height);
+            margin: 0;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+        }
+        
+        /* Header Design */
+        .header-zappyloo {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: var(--header-height);
+            background: rgba(18, 23, 38, 0.95);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(78, 54, 240, 0.2);
+            padding: 0 2rem;
+        }
+        
+        .header-container-zappy {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .logo-zappyloo {
+            display: flex;
+            align-items: center;
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--text-light);
+            text-decoration: none;
+        }
+        
+        .logo-zappyloo span {
+            background: var(--gradient-accent);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .logo-icon-zappy {
+            background: var(--gradient);
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            font-size: 1.5rem;
+        }
+        
+        .nav-zappyloo {
+            display: flex;
+            gap: 1.5rem;
+        }
+        
+        .nav-link-zappy {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            padding: 0.5rem 0;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link-zappy:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--gradient-accent);
+            transition: width 0.3s ease;
+            border-radius: 3px;
+        }
+        
+        .nav-link-zappy:hover {
+            color: var(--accent-color);
+        }
+        
+        .nav-link-zappy:hover:after {
+            width: 100%;
+        }
+        
+        .nav-link-zappy.active {
+            color: var(--accent-color);
+        }
+        
+        .nav-link-zappy.active:after {
+            width: 100%;
+        }
+        
+        .mobile-menu-btn-zappy {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-light);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Page content */
+        .page-content {
+            padding: 40px 0;
+        }
+        
+        .section-title-zappy {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            position: relative;
+            display: inline-block;
+            text-align: center;
+            width: 100%;
+        }
+        
+        .section-title-zappy:after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70px;
+            height: 4px;
+            background: var(--gradient);
+            border-radius: 2px;
+        }
+        
+        /* Content cards */
+        .content-card-zappy {
+            background-color: var(--card-bg);
+            border-radius: 20px;
+            padding: 2.5rem 2rem;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+            transition: all 0.3s ease;
+            height: auto;
+            position: relative;
+        }
+        
+        .content-card-zappy:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient-accent);
+        }
+        
+        .content-card-zappy:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+        
+        .content-card-zappy h3 {
+            color: var(--accent-color);
+            margin-bottom: 1.5rem;
+        }
+        
+        /* Alert styling */
+        .alert {
+            border-radius: 16px;
+            border: none;
+            padding: 1.5rem;
+        }
+        
+        .alert-warning {
+            background: var(--gradient-accent);
+            color: white;
+        }
+        
+        .alert-dark {
+            background: rgba(0, 0, 0, 0.3);
+            color: var(--text-light);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Buttons */
+        .btn-primary-zappy {
+            background: var(--gradient);
+            border: none;
+            border-radius: 50px;
+            padding: 14px 32px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(78, 54, 240, 0.3);
+            letter-spacing: 0.5px;
+        }
+        
+        .btn-primary-zappy:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(78, 54, 240, 0.4);
+        }
+        
+        .btn-accent-zappy {
+            background: var(--gradient-accent);
+            border: none;
+            border-radius: 50px;
+            padding: 14px 32px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 107, 74, 0.3);
+            letter-spacing: 0.5px;
+        }
+        
+        .btn-accent-zappy:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 107, 74, 0.4);
+        }
+        
+        /* List styling */
+        ul {
+            padding-left: 1.2rem;
+        }
+        
+        li {
+            margin-bottom: 0.8rem;
+            line-height: 1.6;
+        }
+        
+        /* Footer Design */
+        .footer-zappyloo {
+            background: linear-gradient(135deg, #080c14 0%, #0b101b 100%);
+            padding: 4rem 0 2rem;
+            color: var(--text-light);
+            position: relative;
+            border-top: 1px solid rgba(78, 54, 240, 0.2);
+        }
+        
+        .footer-zappyloo:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: var(--gradient);
+        }
+        
+        .footer-content-zappy {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .footer-logo-zappy {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+        }
+        
+        .footer-logo-zappy span {
+            background: var(--gradient-accent);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .footer-tagline-zappy {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+        
+        .footer-notice-zappy {
+            background: rgba(0, 0, 0, 0.3);
+            border-left: 4px solid var(--primary-color);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            text-align: left;
+            max-width: 800px;
+            width: 100%;
+        }
+        
+        .footer-legal-zappy {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            width: 100%;
+        }
+        
+        .footer-links-zappy {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .footer-link-zappy {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-size: 0.9rem;
+        }
+        
+        .footer-link-zappy:hover {
+            color: var(--accent-color);
+        }
+        
+        .copyright-zappy {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            color: var(--text-muted);
+        }
+        
+        .responsible-entertainment-zappy {
+            margin-top: 2rem;
+        }
+        
+        .responsible-entertainment-zappy h5 {
+            margin-bottom: 1rem;
+            color: var(--text-light);
+        }
+        
+        .responsible-logos-zappy {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .responsible-logos-zappy img {
+            max-height: 30px;
+            border-radius: 5px;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 992px) {
+            .nav-zappyloo {
+                display: none;
+                position: absolute;
+                top: var(--header-height);
+                left: 0;
+                width: 100%;
+                background: var(--dark-bg);
+                flex-direction: column;
+                padding: 1rem 0;
+                border-top: 1px solid rgba(78, 54, 240, 0.2);
+            }
+            
+            .nav-zappyloo.active {
+                display: flex;
+            }
+            
+            .nav-link-zappy {
+                padding: 1rem 2rem;
+                width: 100%;
+            }
+            
+            .mobile-menu-btn-zappy {
+                display: block;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .page-content {
+                padding: 20px 0;
+            }
+            
+            .section-title-zappy {
+                font-size: 2.2rem;
+            }
+            
+            .content-card-zappy {
+                padding: 1.5rem;
+            }
+            
+            .footer-links-zappy {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .header-zappyloo {
+                padding: 0 1rem;
+            }
+            
+            .logo-zappyloo {
+                font-size: 1.5rem;
+            }
+            
+            .logo-icon-zappy {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header-zappyloo">
+        <div class="header-container-zappy">
+            <a href="index.html" class="logo-zappyloo">
+                <div class="logo-icon-zappy">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                Zap<span>pyloo</span>
+            </a>
+            
+            <nav class="nav-zappyloo">
+                <a href="index.html" class="nav-link-zappy">Home</a>
+                <a href="play.html" class="nav-link-zappy">Experiences</a>
+                <a href="disclaimer.html" class="nav-link-zappy active">Disclaimer</a>
+                <a href="terms.html" class="nav-link-zappy">Terms</a>
+                <a href="privacy.html" class="nav-link-zappy">Privacy</a>
+            </nav>
+            
+            <button class="mobile-menu-btn-zappy">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Disclaimer Page Content -->
+    <div class="page-content">
+        <div class="container">
+            <h2 class="text-center section-title-zappy">Website Disclaimer</h2>
+            
+            <div class="alert alert-warning text-center mb-5 mx-auto" style="max-width: 800px;">
+                <i class="fas fa-exclamation-circle me-2"></i> <strong>Important Notice:</strong> Please read this disclaimer carefully before using our website.
+            </div>
+            
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="content-card-zappy">
+                        <h3 class="mb-3">1. Entertainment Purpose Only</h3>
+                        <p>Zappyloo is a social entertainment platform designed exclusively for amusement purposes. All content, activities, and experiences provided on this website are intended solely for entertainment and should not be construed as offering any form of financial opportunity, gambling, or betting services.</p>
+                        <p>No real money is involved in any activities on Zappyloo. Virtual credits, points, or rewards have no monetary value and cannot be exchanged, redeemed, or converted into cash or any other form of currency.</p>
+                    </div>
+
+                    <div class="content-card-zappy">
+                        <h3 class="mb-3">2. Age Restriction</h3>
+                        <p>Zappyloo is intended for users who are 18 years of age or older. By accessing and using this website, you confirm that you meet this age requirement. We do not knowingly collect any personal information from individuals under the age of 18.</p>
+                        <p>If you are below the age of 18, please exit this website immediately. Parents and guardians are advised to monitor their children's online activities and use appropriate parental control tools to restrict access to websites that may not be suitable for minors.</p>
+                    </div>
+
+                    <div class="content-card-zappy">
+                        <h3 class="mb-3">3. No Financial Transactions</h3>
+                        <p>Zappyloo does not facilitate any financial transactions. Users cannot:</p>
+                        <ul>
+                            <li>Deposit real money into any account</li>
+                            <li>Place bets or wagers involving real currency</li>
+                            <li>Win real money or prizes of monetary value</li>
+                            <li>Purchase virtual credits or items with real money</li>
+                            <li>Withdraw or cash out any virtual items or credits</li>
+                        </ul>
+                        <p>All virtual items, points, or rewards are provided free of charge and remain the property of Zappyloo.</p>
+                    </div>
+
+                    <div class="content-card-zappy">
+                        <h3 class="mb-3">4. No Gambling Services</h3>
+                        <p>Zappyloo does not offer gambling services of any kind. Our social entertainment experiences:</p>
+                        <ul>
+                            <li>Do not involve betting or wagering</li>
+                            <li>Do not offer opportunities to win money or prizes</li>
+                            <li>Do not require payment to participate</li>
+                            <li>Do not simulate real gambling activities</li>
+                        </ul>
+                        <p>The experiences on our platform are designed purely for social interaction and entertainment value without any financial elements.</p>
+                    </div>
+
+                    <div class="content-card-zappy">
+                        <h3 class="mb-3">5. Content Accuracy</h3>
+                        <p>While we strive to keep the information on Zappyloo up to date and correct, we make no representations or warranties of any kind, express or implied, about the completeness, accuracy, reliability, suitability, or availability with respect to the website or the information, products, services, or related graphics contained on the website for any purpose.</p>
+                        <p>Any reliance you place on such information is therefore strictly at your own risk. We reserve the right to modify, update, or remove any content without prior notice.</p>
+                    </div>
+
+                    <div class="content-card-zappy">
+                        <h3 class="mb-3">6. External Links</h3>
+                        <p>Our website may contain links to external websites that are not provided or maintained by or in any way affiliated with Zappyloo. Please note that we do not guarantee the accuracy, relevance, timeliness, or completeness of any information on these external websites.</p>
+                        <p>The inclusion of any links does not necessarily imply a recommendation or endorse the views expressed within them. We are not responsible for the content or practices of any third-party websites.</p>
+                    </div>
+
+                    <div class="content-card-zappy">
+                        <h3 class="mb-3">7. Limitation of Liability</h3>
+                        <p>In no event will Zappyloo, its affiliates, partners, or employees be liable for any loss or damage including without limitation, indirect or consequential loss or damage, or any loss or damage whatsoever arising from loss of data or profits arising out of, or in connection with, the use of this website.</p>
+                        <p>Through this website, you are able to link to other websites which are not under the control of Zappyloo. We have no control over the nature, content, and availability of those sites.</p>
+                    </div>
+
+                    <div class="content-card-zappy">
+                        <h3 class="mb-3">8. Intellectual Property</h3>
+                        <p>All content, graphics, user interfaces, visual interfaces, photographs, trademarks, logos, sounds, music, artwork, and computer code (collectively, "Content"), including but not limited to the design, structure, selection, coordination, expression, and arrangement of such Content, contained on Zappyloo is owned, controlled, or licensed by or to us, and is protected by copyright, patent, and trademark laws, and various other intellectual property rights.</p>
+                        <p>No part of the website and no Content may be copied, reproduced, republished, uploaded, posted, publicly displayed, encoded, translated, transmitted, or distributed in any way without our express prior written consent.</p>
+                    </div>
+
+                    <div class="content-card-zappy">
+                        <h3 class="mb-3">9. Changes to Disclaimer</h3>
+                        <p>We may update this disclaimer from time to time to reflect changes in our practices or for other operational, legal, or regulatory reasons. The revised disclaimer will be posted on this page with an updated revision date.</p>
+                        <p>We encourage you to review this disclaimer periodically to stay informed about our information practices and your choices. Your continued use of Zappyloo after any changes to this disclaimer constitutes your acceptance of the revised terms.</p>
+                    </div>
+
+                    <div class="content-card-zappy">
+                        <h3 class="mb-3">10. Contact Information</h3>
+                        <p>If you have any questions or concerns about this disclaimer or our practices, please contact us through the appropriate channels listed on our website.</p>
+                        <p>For legal inquiries or concerns regarding this disclaimer, please reach out to our support team for assistance.</p>
+                    </div>
+
+                    <div class="alert alert-dark mt-4">
+                        <p class="mb-0"><strong>Last Updated:</strong> This disclaimer was last updated on January 1, 2025.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer-zappyloo">
+        <div class="container">
+            <div class="footer-content-zappy">
+                <div class="footer-logo-zappy">
+                    Zap<span>pyloo</span>
+                </div>
+                <p class="footer-tagline-zappy">
+                    Your portal to imaginative social entertainment. Connect, discover, and enjoy responsibly.
+                </p>
+
+                <div class="footer-notice-zappy">
+                   <p class="mb-0"><strong>Important Notice:</strong> Zappyloo is designed for users aged 18 and over. All activities on the platform are purely for entertainment and free to play. No real money is involved—there are no financial transactions of any kind.</p>
+                </div>
+                
+                <div class="responsible-entertainment-zappy">
+                    <h5>Responsible Entertainment</h5>
+                    <div class="responsible-logos-zappy">
+                         <a href="https://www.gamblingtherapy.org/" target="_blank">
+                            <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='40' viewBox='0 0 100 40'><rect width='100' height='40' fill='%23f8f9fa' rx='5'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='10' fill='%23121212'>Gambling Therapy</text></svg>" alt="Support for responsible entertainment">
+                        </a>
+                        <a href="https://www.gambleaware.org/" target="_blank">
+                            <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='40' viewBox='0 0 100 40'><rect width='100' height='40' fill='%23f8f9fa' rx='5'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='10' fill='%23121212'>GambleAware</text></svg>" alt="Entertainment awareness">
+                        </a>
+                        <a href="https://www.gamstop.co.uk/" target="_blank">
+                            <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='40' viewBox='0 0 100 40'><rect width='100' height='40' fill='%23f8f9fa' rx='5'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='10' fill='%23121212'>GamStop</text></svg>" alt="Entertainment control">
+                        </a>
+                    </div>
+                </div> <br>
+                
+                <div class="footer-links-zappy">
+                    <a href="index.html" class="footer-link-zappy">Home</a>
+                    <a href="play.html" class="footer-link-zappy">Experiences</a>
+                    <a href="disclaimer.html" class="footer-link-zappy">Disclaimer</a>
+                    <a href="terms.html" class="footer-link-zappy">Terms & Conditions</a>
+                    <a href="privacy.html" class="footer-link-zappy">Privacy Policy</a>
+                </div>
+                
+                <div class="footer-legal-zappy">
+                    <p class="copyright-zappy">
+                        &copy; 2025 Zappyloo. All rights reserved. This is a social entertainment website for enjoyment purposes only. No financial transactions are involved.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtnZappy = document.querySelector('.mobile-menu-btn-zappy');
+        const navZappy = document.querySelector('.nav-zappyloo');
+
+        mobileMenuBtnZappy.addEventListener('click', () => {
+            navZappy.classList.toggle('active');
+        });
+    </script>
+</body>
+</html>

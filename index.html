@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en" data-site="zappyloo" data-page="home">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zappyloo - Interactive Social Entertainment</title>
+    <meta name="description" content="Zappyloo offers engaging social entertainment experiences through interactive adventures. Connect with friends and enjoy imaginative activities.">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Open+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+    <style>
+        :root {
+            --primary-color: #4E36F0;
+            --secondary-color: #7B68FF;
+            --accent-color: #FF6B4A;
+            --dark-bg: #121726;
+            --card-bg: #1C233F;
+            --text-light: #F5F8FF;
+            --text-muted: #9AA8CC;
+            --gradient: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            --gradient-accent: linear-gradient(135deg, var(--accent-color) 0%, #FF9D50 100%);
+            --header-height: 80px;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+        }
+        
+        /* Header Design */
+        .header-zappyloo {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: var(--header-height);
+            background: rgba(18, 23, 38, 0.95);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(78, 54, 240, 0.2);
+            padding: 0 2rem;
+        }
+        
+        .header-container-zappy {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .logo-zappyloo {
+            display: flex;
+            align-items: center;
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--text-light);
+            text-decoration: none;
+        }
+        
+        .logo-zappyloo span {
+            background: var(--gradient-accent);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .logo-icon-zappy {
+            background: var(--gradient);
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            font-size: 1.5rem;
+        }
+        
+        .nav-zappyloo {
+            display: flex;
+            gap: 1.5rem;
+        }
+        
+        .nav-link-zappy {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            padding: 0.5rem 0;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link-zappy:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--gradient-accent);
+            transition: width 0.3s ease;
+            border-radius: 3px;
+        }
+        
+        .nav-link-zappy:hover {
+            color: var(--accent-color);
+        }
+        
+        .nav-link-zappy:hover:after {
+            width: 100%;
+        }
+        
+        .nav-link-zappy.active {
+            color: var(--accent-color);
+        }
+        
+        .nav-link-zappy.active:after {
+            width: 100%;
+        }
+        
+        .mobile-menu-btn-zappy {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-light);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Buttons */
+        .btn-primary-zappy {
+            background: var(--gradient);
+            border: none;
+            border-radius: 50px;
+            padding: 14px 32px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(78, 54, 240, 0.3);
+            letter-spacing: 0.5px;
+        }
+        
+        .btn-primary-zappy:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(78, 54, 240, 0.4);
+        }
+        
+        .btn-accent-zappy {
+            background: var(--gradient-accent);
+            border: none;
+            border-radius: 50px;
+            padding: 14px 32px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 107, 74, 0.3);
+            letter-spacing: 0.5px;
+        }
+        
+        .btn-accent-zappy:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 107, 74, 0.4);
+        }
+        
+        .btn-outline-light-zappy {
+            border-radius: 50px;
+            padding: 14px 32px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 2px solid var(--text-light);
+            color: var(--text-light);
+            background: transparent;
+        }
+        
+        .btn-outline-light-zappy:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-3px);
+        }
+        
+        /* Hero Section */
+        .hero-zappyloo {
+            padding: calc(var(--header-height) + 40px) 0 100px;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, rgba(18, 23, 38, 0.9) 0%, rgba(28, 35, 63, 0.8) 100%);
+        }
+        
+        .hero-content-zappy h1 {
+            font-size: 3.8rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+        
+        .text-gradient-zappy {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .text-accent-zappy {
+            background: var(--gradient-accent);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero-illustration-zappy {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .floating-element-zappy {
+            animation: floatAnimationZappy 6s ease-in-out infinite;
+        }
+        
+        @keyframes floatAnimationZappy {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+        
+        .floating-element-zappy-2 {
+            animation: floatAnimationZappy2 7s ease-in-out infinite;
+            animation-delay: 1s;
+        }
+        
+        @keyframes floatAnimationZappy2 {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(-5deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+        
+        .particles-container-zappy {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .particle-zappy {
+            position: absolute;
+            border-radius: 50%;
+            background: var(--gradient);
+            opacity: 0.3;
+        }
+        
+        /* Content Cards */
+        .content-card-zappy {
+            background-color: var(--card-bg);
+            border-radius: 20px;
+            padding: 2.5rem 2rem;
+            height: 100%;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .content-card-zappy:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient);
+        }
+        
+        .content-card-zappy:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+        
+        .feature-icon-zappy {
+            width: 80px;
+            height: 80px;
+            border-radius: 20px;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+            box-shadow: 0 5px 15px rgba(78, 54, 240, 0.3);
+        }
+        
+        /* Entertainment Cards */
+        .activity-card-zappy {
+            background-color: var(--card-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+            position: relative;
+        }
+        
+        .activity-card-zappy:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient-accent);
+        }
+        
+        .activity-card-zappy:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+        
+        .activity-image-zappy {
+            height: 200px;
+            background: linear-gradient(135deg, #4E36F0 0%, #7B68FF 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .activity-image-zappy:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h20L0 20z' fill='%23ffffff' fill-opacity='0.05'/%3E%3C/svg%3E");
+        }
+        
+        /* Section Titles */
+        .section-title-zappy {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            position: relative;
+            display: inline-block;
+            text-align: center;
+            width: 100%;
+        }
+        
+        .section-title-zappy:after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70px;
+            height: 4px;
+            background: var(--gradient);
+            border-radius: 2px;
+        }
+        
+        /* FAQ Section */
+        .faq-section-zappy {
+            background: linear-gradient(to bottom, var(--dark-bg) 0%, #080c14 100%);
+            padding: 5rem 0;
+        }
+        
+        .accordion-item-zappy {
+            background-color: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 15px !important;
+            margin-bottom: 1.2rem;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .accordion-button-zappy {
+            background-color: var(--card-bg);
+            color: var(--text-light);
+            font-weight: 600;
+            font-size: 1.1rem;
+            padding: 1.5rem;
+            border: none;
+            box-shadow: none;
+        }
+        
+        .accordion-button-zappy:not(.collapsed) {
+            background-color: rgba(78, 54, 240, 0.1);
+            color: var(--primary-color);
+        }
+        
+        .accordion-button-zappy:after {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%234E36F0'%3E%3Cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3E%3C/svg%3E");
+            transform: scale(1.5);
+        }
+        
+        .accordion-button-zappy:not(.collapsed):after {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%234E36F0'%3E%3Cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3E%3C/svg%3E");
+        }
+        
+        .accordion-body-zappy {
+            padding: 1.5rem;
+            background-color: var(--card-bg);
+            color: var(--text-muted);
+            line-height: 1.7;
+            font-size: 1.05rem;
+        }
+        
+        /* About Us Section */
+        .about-section-zappy {
+            padding: 5rem 0;
+            background: var(--dark-bg);
+        }
+        
+        /* Footer Design */
+        .footer-zappyloo {
+            background: linear-gradient(135deg, #080c14 0%, #0b101b 100%);
+            padding: 4rem 0 2rem;
+            color: var(--text-light);
+            position: relative;
+            border-top: 1px solid rgba(78, 54, 240, 0.2);
+        }
+        
+        .footer-zappyloo:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: var(--gradient);
+        }
+        
+        .footer-content-zappy {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .footer-logo-zappy {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+        }
+        
+        .footer-logo-zappy span {
+            background: var(--gradient-accent);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .footer-tagline-zappy {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+        
+        .footer-notice-zappy {
+            background: rgba(0, 0, 0, 0.3);
+            border-left: 4px solid var(--primary-color);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            text-align: left;
+            max-width: 800px;
+            width: 100%;
+        }
+        
+        .footer-legal-zappy {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            width: 100%;
+        }
+        
+        .footer-links-zappy {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .footer-link-zappy {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-size: 0.9rem;
+        }
+        
+        .footer-link-zappy:hover {
+            color: var(--accent-color);
+        }
+        
+        .copyright-zappy {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            color: var(--text-muted);
+        }
+        
+        .responsible-entertainment-zappy {
+            margin-top: 2rem;
+        }
+        
+        .responsible-entertainment-zappy h5 {
+            margin-bottom: 1rem;
+            color: var(--text-light);
+        }
+        
+        .responsible-logos-zappy {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .responsible-logos-zappy img {
+            max-height: 30px;
+            border-radius: 5px;
+        }
+        
+        /* Responsive Adjustments */
+        @media (max-width: 992px) {
+            .hero-content-zappy h1 {
+                font-size: 3rem;
+            }
+            
+            .nav-zappyloo {
+                display: none;
+                position: absolute;
+                top: var(--header-height);
+                left: 0;
+                width: 100%;
+                background: var(--dark-bg);
+                flex-direction: column;
+                padding: 1rem 0;
+                border-top: 1px solid rgba(78, 54, 240, 0.2);
+            }
+            
+            .nav-zappyloo.active {
+                display: flex;
+            }
+            
+            .nav-link-zappy {
+                padding: 1rem 2rem;
+                width: 100%;
+            }
+            
+            .mobile-menu-btn-zappy {
+                display: block;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero-content-zappy h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section-title-zappy {
+                font-size: 2.2rem;
+            }
+            
+            .content-card-zappy, .activity-card-zappy {
+                margin-bottom: 1.5rem;
+            }
+            
+            .footer-links-zappy {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- Header -->
+    <header class="header-zappyloo">
+        <div class="header-container-zappy">
+            <a href="index.html" class="logo-zappyloo">
+                <div class="logo-icon-zappy">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                Zap<span>pyloo</span>
+            </a>
+            
+            <nav class="nav-zappyloo">
+                <a href="index.html" class="nav-link-zappy active">Home</a>
+                <a href="play.html" class="nav-link-zappy">Experiences</a>
+                <a href="disclaimer.html" class="nav-link-zappy">Disclaimer</a>
+                <a href="terms.html" class="nav-link-zappy">Terms</a>
+                <a href="privacy.html" class="nav-link-zappy">Privacy</a>
+            </nav>
+            
+            <button class="mobile-menu-btn-zappy">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Home Page -->
+    <div id="home-page" class="page-content">
+        <!-- Hero Section -->
+        <section class="hero-zappyloo">
+            <div class="particles-container-zappy" id="particles"></div>
+            <div class="container hero-content-zappy">
+                <div class="row align-items-center">
+                    <div class="col-lg-6">
+                        <h1 class="display-4 fw-bold mb-4">Discover <span class="text-accent-zappy">Interactive Entertainment</span></h1>
+                    <p class="lead mb-4">Zappyloo brings people together through imaginative social experiences. Engage with captivating activities, connect with others, and enjoy memorable moments.</p>
+                    <div class="alert alert-dark mb-4">
+                        <i class="fas fa-info-circle me-2"></i> Zappyloo provides entertainment experiences only. No financial elements are involved.
+                    </div>
+                        <a href="play.html" class="btn btn-primary-zappy">Begin Exploring</a>
+                    </div>
+                    <div class="col-lg-6 hero-illustration-zappy">
+                        <div class="position-relative">
+                            <div class="floating-element-zappy">
+                                <svg width="100%" height="400" viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg">
+                                    <defs>
+                                        <linearGradient id="grad1-zappy" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" stop-color="#4E36F0" />
+                                            <stop offset="100%" stop-color="#7B68FF" />
+                                        </linearGradient>
+                                        <linearGradient id="grad2-zappy" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" stop-color="#FF6B4A" />
+                                            <stop offset="100%" stop-color="#FF9D50" />
+                                        </linearGradient>
+                                    </defs>
+                                    <rect width="600" height="400" fill="transparent" />
+                                    <path d="M300,200 C400,100 500,150 500,250 C500,350 400,300 300,300 C200,300 100,350 100,250 C100,150 200,100 300,200 Z" fill="url(#grad1-zappy)" opacity="0.8" class="floating-element-zappy" />
+                                    <circle cx="200" cy="150" r="70" fill="url(#grad2-zappy)" opacity="0.6" class="floating-element-zappy-2" />
+                                    <circle cx="400" cy="250" r="50" fill="url(#grad1-zappy)" opacity="0.6" class="floating-element-zappy-2" />
+                                    <circle cx="350" cy="120" r="40" fill="url(#grad2-zappy)" opacity="0.4" class="floating-element-zappy" />
+                                    <circle cx="250" cy="280" r="40" fill="url(#grad1-zappy)" opacity="0.4" class="floating-element-zappy" />
+                                    <path d="M300,100 L320,140 L360,140 L330,170 L340,210 L300,190 L260,210 L270,170 L240,140 L280,140 Z" fill="url(#grad2-zappy)" class="floating-element-zappy-2" />
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Us Section (moved up as requested) -->
+        <section class="about-section-zappy">
+            <div class="container">
+                <h2 class="text-center section-title-zappy">About Zappyloo</h2>
+                <div class="row align-items-center">
+                    <div class="col-lg-6 mb-4 mb-lg-0">
+                        <div class="content-card-zappy">
+                            <h3 class="mb-3">Our Mission</h3>
+                            <p>Zappyloo was established to transform social entertainment by combining creative activities with meaningful connections. We believe in crafting experiences that unite people in positive ways.</p>
+                            <p>Our platform emphasizes imagination, interaction, and community development through thoughtfully designed entertainment experiences accessible to everyone.</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="content-card-zappy">
+                            <h3 class="mb-3">Our Values</h3>
+                            <ul class="list-unstyled">
+                                <li class="mb-3"><i class="fas fa-check-circle text-success me-2"></i><strong>Creative Innovation:</strong> Encouraging imagination through unique activities</li>
+                                <li class="mb-3"><i class="fas fa-check-circle text-success me-2"></i><strong>Social Engagement:</strong> Building connections through shared experiences</li>
+                                <li class="mb-3"><i class="fas fa-check-circle text-success me-2"></i><strong>Continuous Enhancement:</strong> Regularly introducing fresh content and features</li>
+                                <li class="mb-3"><i class="fas fa-check-circle text-success me-2"></i><strong>Ethical Entertainment:</strong> Maintaining a secure, inclusive environment for all participants</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="faq-section-zappy">
+            <div class="container">
+                <h2 class="text-center section-title-zappy">Frequently Asked Questions</h2>
+                <div class="row justify-content-center mt-5">
+                    <div class="col-lg-10">
+                        <div class="accordion" id="faqAccordion">
+                            <div class="accordion-item-zappy">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button-zappy" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                        Is there any cost to use Zappyloo?
+                                    </button>
+                                </h2>
+                                <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body-zappy">
+                                        Zappyloo is completely free to access. We provide social entertainment experiences without any fees or financial transactions.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item-zappy">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button-zappy collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                        Who can participate in Zappyloo activities?
+                                    </button>
+                                </h2>
+                                <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body-zappy">
+                                        Zappyloo is intended for users 18 years and older. We focus on creating a responsible entertainment environment for adult participants.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item-zappy">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button-zappy collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                        How does Zappyloo protect my information?
+                                    </button>
+                                </h2>
+                                <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body-zappy">
+                                        We implement industry-standard security protocols to protect your data. Your information is never shared with external parties without permission.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item-zappy">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button-zappy collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                                        Can I interact with friends on Zappyloo?
+                                    </button>
+                                </h2>
+                                <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body-zappy">
+                                        Definitely! Zappyloo is designed for social interaction. You can connect with friends, create groups, and enjoy activities together.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="py-5">
+            <div class="container py-5">
+                <h2 class="text-center section-title-zappy">Why Choose Zappyloo</h2>
+                <div class="row mt-5">
+                    <div class="col-md-4 mb-4">
+                        <div class="text-center content-card-zappy">
+                            <div class="feature-icon-zappy">
+                                <i class="fas fa-user-friends"></i>
+                            </div>
+                            <h4>Community Oriented</h4>
+                            <p>Connect with fellow enthusiasts, form groups, and share your journey through our interactive social capabilities.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="text-center content-card-zappy">
+                            <div class="feature-icon-zappy">
+                                <i class="fas fa-palette"></i>
+                            </div>
+                            <h4>Creative Activities</h4>
+                            <p>Immerse yourself in thoughtfully designed experiences with engaging narratives and visually appealing environments.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="text-center content-card-zappy">
+                            <div class="feature-icon-zappy">
+                                <i class="fas fa-lock"></i>
+                            </div>
+                            <h4>Secure Platform</h4>
+                            <p>Enjoy peace of mind with our comprehensive privacy protections and dedication to maintaining a safe community space.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Activities Preview Section -->
+        <section class="py-5 bg-dark">
+            <div class="container py-5">
+                <h2 class="text-center section-title-zappy">Featured Experiences</h2>
+                <div class="alert alert-warning text-center mb-5 mx-auto" style="max-width: 800px;">
+                    <i class="fas fa-exclamation-circle me-2"></i><strong>Note:</strong> These are social entertainment experiences designed for amusement only. No financial elements are involved.
+                </div>
+                <div class="row mt-5">
+                    <div class="col-md-4 mb-4">
+                        <div class="activity-card-zappy">
+                            <div class="activity-image-zappy">
+                                <h4 class="text-white">Mystic Quest</h4>
+                            </div>
+                            <div class="p-4">
+                                <h4>Mystic Quest</h4>
+                                <p>Explore magical realms in this fantasy experience filled with puzzles and collaborative challenges.</p>
+                                <a href="play.html" class="btn btn-sm btn-accent-zappy">Start Experience</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="activity-card-zappy">
+                            <div class="activity-image-zappy">
+                                <h4 class="text-white">Galaxy Voyager</h4>
+                            </div>
+                            <div class="p-4">
+                                <h4>Galaxy Voyager</h4>
+                                <p>Navigate through cosmic space, discovering new worlds and connecting with fellow explorers.</p>
+                                <a href="play.html" class="btn btn-sm btn-accent-zappy">Start Experience</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="activity-card-zappy">
+                            <div class="activity-image-zappy">
+                                <h4 class="text-white">City Explorer</h4>
+                            </div>
+                            <div class="p-4">
+                                <h4>City Explorer</h4>
+                                <p>Solve mysteries in a vibrant virtual city, collaborating with others to uncover secrets and complete missions.</p>
+                                <a href="play.html" class="btn btn-sm btn-accent-zappy">Start Experience</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center mt-4">
+                    <a href="play.html" class="btn btn-accent-zappy">Discover More Experiences</a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer-zappyloo">
+        <div class="container">
+            <div class="footer-content-zappy">
+                <div class="footer-logo-zappy">
+                    Zap<span>pyloo</span>
+                </div>
+                <p class="footer-tagline-zappy">
+                    Your portal to imaginative social entertainment. Connect, discover, and enjoy responsibly.
+                </p>
+
+                 <div class="footer-notice-zappy">
+                    <p class="mb-0"><strong>Entertainment Notice:</strong> Zappyloo is intended for users 18 years and older. All content is provided for entertainment purposes only with no financial elements involved. No real currency can be spent or won.</p>
+                </div>
+                
+                <div class="responsible-entertainment-zappy">
+                    <h5>Responsible Entertainment</h5>
+                    <div class="responsible-logos-zappy">
+                         <a href="https://www.gamblingtherapy.org/" target="_blank">
+                                <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='40' viewBox='0 0 100 40'><rect width='100' height='40' fill='%23f8f9fa' rx='5'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='10' fill='%23121212'>Gambling Therapy</text></svg>" alt="Support for responsible entertainment">
+                            </a>
+                            <a href="https://www.gambleaware.org/" target="_blank">
+                                <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='40' viewBox='0 0 100 40'><rect width='100' height='40' fill='%23f8f9fa' rx='5'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='10' fill='%23121212'>GambleAware</text></svg>" alt="Entertainment awareness">
+                            </a>
+                            <a href="https://www.gamstop.co.uk/" target="_blank">
+                                <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='40' viewBox='0 0 100 40'><rect width='100' height='40' fill='%23f8f9fa' rx='5'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='10' fill='%23121212'>GamStop</text></svg>" alt="Entertainment control">
+                            </a>
+                    </div>
+                </div><br>
+
+                <div class="footer-links-zappy">
+                    <a href="disclaimer.html" class="footer-link-zappy">Disclaimer</a>
+                    <a href="terms.html" class="footer-link-zappy">Terms & Conditions</a>
+                    <a href="privacy.html" class="footer-link-zappy">Privacy Policy</a>
+                    <a href="play.html" class="footer-link-zappy">Experiences</a>
+                </div>
+
+                <div class="footer-legal-zappy">
+                    <p class="copyright-zappy">&copy; 2025 Zappyloo. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtnZappy = document.querySelector('.mobile-menu-btn-zappy');
+        const navZappy = document.querySelector('.nav-zappyloo');
+
+        mobileMenuBtnZappy.addEventListener('click', () => {
+            navZappy.classList.toggle('active');
+        });
+
+        // Particle background (simple floating circles)
+        const particlesContainerZappy = document.getElementById('particles');
+
+        function createParticlesZappy() {
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle-zappy');
+                particle.style.width = `${Math.random() * 8 + 4}px`;
+                particle.style.height = particle.style.width;
+                particle.style.top = `${Math.random() * 100}%`;
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.background = `rgba(${78 + Math.random()*50},${54 + Math.random()*50},${240 + Math.random()*50},0.3)`;
+                particlesContainerZappy.appendChild(particle);
+            }
+        }
+
+        createParticlesZappy();
+    </script>
+</body>
+</html>
